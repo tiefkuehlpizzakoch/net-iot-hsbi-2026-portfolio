@@ -35,3 +35,7 @@ Evidence: Task 2, Task 4
 
 > Low Power Wider Area Network. We Want Low Power but wide Area. This is why we need to limit Band width. 
 
+#### Which problem does ESP-NOW simply not have, and which one does it hand you instead?
+
+#### The budget is about 155 dB - what does the signal spend it on between the transmitter and the receiver? Name the losses and the gains.
+

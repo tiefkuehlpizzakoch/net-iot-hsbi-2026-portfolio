@@ -1,6 +1,53 @@
 > Name: Julius Zünkeler
 > Module 3: Nebula and OpenWRT setup. Overlay and mesh Networks
 
+
+<a id='lg1'></a>
+
+## LG1 — Explain overlay networks and when they beat a port forward
+
+> By the end of this module, you can explain what an overlay network is and when it beats a
+port forward: changing WAN addresses, campus firewalls, CGNAT/DS-Lite, and hole punching.
+(The NAT variants are optional depth — you should know the shape of the problem even if you
+don't memorize the details.)
+
+> Evidence in the log:
+- Task 4: underlay vs. overlay explanation, the note to Mara
+- Task 5: measurement discussion (where the path stops being a LAN)
+- Study log: CGNAT/DS-Lite note
+
+<a id='lg2'></a>
+
+## LG2 — Deploy a Nebula node from a bundle and explain each part
+
+> By the end of this module, you can deploy a Nebula node from a bundle on the router, and explain what the CA, the certificate, the key, and the config each do.
+
+> Evidence in the log:
+- Task 1: bundle received, installed via SSH, luci-proto-nebula installed, nebula1 up
+  with its mesh address, lighthouse reachable
+- Bundle notes (no key material)
+- Task 4: answer to "Which file in the bundle is the credential, and what happens if it leaks?"
+
+<a id='lg3'></a>
+
+## LG3 — Draw a network architecture involving an overlay and explain the mesh roles
+
+> By the end of this module, you can draw a network architecture involving an overlay network and explain the network and the roles in the mesh (nodes, certificate, peer, lighthouse).
+
+> Evidence in the log:
+- Task 4: ## Overlay plan — underlay/overlay sketch with OSI labels on each connection,
+  overlay addresses, the lighthouse, the Node-RED host, and the MQTT path
+- Screenshots Pathway.png and Overlay.png in ./pictures/
+- Three-sentence explanation: what an overlay is; what the lighthouse does (and that it
+  only relays when two peers cannot punch through); what the instructor had to prepare
+
+<a id='lg4'></a>
+
+## LG4 — Make the router the pod's gateway and move one MQTT message each way
+
+> By the end of this module, you can make the router the pod's gateway into the overlay, reach your Node-RED instance on the Optiplex cluster through the overlay, and move one MQTT message each way.
+
+
 ## Overlay Plan
 
 

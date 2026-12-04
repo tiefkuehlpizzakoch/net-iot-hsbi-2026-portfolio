@@ -42,3 +42,6 @@ Evidence: Task 2
 
 > The link budget gains that add power back into the signal come from the transmitter and receiver antenna gains (GTX and GRX), along with any optional hardware amplifiers such as a low-noise amplifier at the receiver or a power amplifier at the transmitter. The signal spends this budget on several inevitable losses along the way: cable and connector attenuation at both ends, free-space path loss as the wavefront naturally spreads across distance, absorption and obstruction from obstacles like walls, trees, and bodies, multipath fading and reflections, and an intentional fade margin reserved to account for environmental and weather variations.
 
+## Task 2
+
+## Task 3

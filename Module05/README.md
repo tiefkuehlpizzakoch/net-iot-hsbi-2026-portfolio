@@ -28,8 +28,9 @@ Evidence: Task 2, Task 4
 
 #### What is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?
 > Link Budget: Measured in DB. Used up by obstacles like trees walls etc. If Link budget is “used up” we cannot receive a signal. LoRa has a much higher Link Budget than for example LTE. 
+
 > How to compute LoRa:
-> Why is LoRa special:
+
 > Why is LoRa special: Achieves much higher LinkBudget by limiting its band width.
 
 > Low Power Wider Area Network. We Want Low Power but wide Area. This is why we need to limit Band width. 

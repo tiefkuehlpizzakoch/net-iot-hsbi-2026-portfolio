@@ -88,6 +88,28 @@ cold/ac/status	State (presence)	Device → dashboard	Yes (late subscribers need 
 <a href="lg1">This proves LG1</a>
 
 # Task 3
+
+>CoAP Server:
+>import asyncio
+import aiocoap
+import aiocoap.resource as resource
+
+class TempResource(resource.Resource):
+    async def render_get(self, request):
+        payload = b'{"temp": 21.5}'
+        return aiocoap.Message(payload=payload)
+
+async def main():
+    root = resource.Site()
+    root.add_resource(['temp'], TempResource())
+
+    # Auf allen Interfaces (0.0.0.0) auf UDP-Port 5683 lauschen
+    await aiocoap.Context.create_server_context(root, bind=('192.168.14.59', 5683))
+    print("CoAP-Server lÃ¤uft auf Port 5683 (/temp)...")
+    await asyncio.get_running_loop().create_future()
+
+if __name__ == "__main__":
+    asyncio.run(main())
 > 4. When I interrupt the CoAP interface (e.g., by disabling the CoAP port), Node-RED does not actively notice the outage. The requests simply time out, and there is no connection status. When I interrupt the MQTT interface (e.g., by changing the port of the MQTT broker node), Node-RED detects the connection loss and changes the status from connected to connecting. In this case, CoAP still continues to deliver data because it communicates directly with the device and does not require a broker.
 
 > 5. UDP bought lightweight, connectionless communication without needing a broker, but it cost manual NAT port forwarding to reach the device and resulted in silent timeouts instead of active connection status or Last Will messages.

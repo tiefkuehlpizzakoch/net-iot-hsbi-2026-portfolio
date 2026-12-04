@@ -1,70 +1,111 @@
-# Module 4 — Application Messaging: MQTT Deep Dive & Integration
+<a id="lg1"></a>
 
-Date: 27.11.2026  
-Pod: 09  
-Group: Shuofeng Liu, Max, Julius
+### LG1 — MQTT
 
-<!-- Add links to the group members' portfolios when available. -->
+Deeply understand the MQTT protocol mechanisms: topic hierarchies, QoS levels, retained messages, and Last Will and Testament (LWT) — and place MQTT against CoAP and HTTP.
 
-## Learning Goals
-**LG1 — MQTT Mechanisms & Protocol Comparison**  
-  Explain the MQTT mechanisms — topic hierarchy, QoS levels, retained messages, and the Last Will and Testament — and place MQTT against CoAP and HTTP on the wire: what each costs in transport, latency, and security posture. The layer model itself is Module 1's job, not a second lecture here.  
-  **Evidence:** [Task 1 — HTTP Endpoint](#task-1) (HTTP request/response baseline & coupling limits), [Task 2 — MQTT Deep Dive](#task-2) (topic tree, retain, QoS, LWT experiments), and [Study Log](#study-log) (MQTT vs. CoAP vs. HTTP comparison & security posture).
+We addressed the HTTP baseline and its coupling limits in Task 1. Task 2 covers our MQTT topic design, and the Study log compares MQTT, CoAP and HTTP. The practical QoS, retain and LWT results are still missing.
 
-**LG2 — Node-RED Command & Dashboard Flow**  
-  Build a command-and-dashboard flow on your pod's Node-RED on the class cluster.  
-  **Evidence:** [Task 1 — HTTP Endpoint](#task-1) (Node-RED HTTP endpoint and live temperature dashboard) and [Task 4 — Bridges](#task-4) (multi-protocol Node-RED bridge flows including a reverse command path).
+**Evidence:** [Task 1](#task-1), [Task 2](#task-2), [Study log](#study-log).
 
-**LG3 — Event-Driven Python Integration**  
-  Write an event-driven integration service in Python on your own machine with paho-mqtt, and a small one in MicroPython on the router where the service fits.  
-  **Evidence:** [Task 2 — MQTT Deep Dive](#task-2) (Python `paho-mqtt` 2.x publisher & LWT test client in `uv`) and [Task 4 — Bridges](#task-4) (event-driven integration and router command topic handling).
+<a id="lg2"></a>
 
-**LG4 — Device Simulation & Decoupled Publisher Swap**  
-  Simulate a device before it exists — a fake AC unit with a temperature and an on/off HVAC — and then swap the simulation for another publisher without changing a line downstream.
-  **Evidence:** [Task 1 — The Sender](#task-1) (initial simulated Python AC sender), [Task 2 — MQTT Deep Dive](#task-2) (migrating the sender from HTTP to MQTT without rewriting the dashboard logic), and [Task 4 — Bridges](#task-4) (swapping/adding publishers and external triggers with zero downstream changes).
+### LG2 — Node-RED
 
----
+Build data pipelines, state machines, and dashboards in **your own Node-RED** on the class host or your laptop.
 
-## Setup
+We demonstrated the HTTP temperature dashboard in Task 1, according to our group notes. The command path and bridge flow referred to in Task 4 still need evidence.
 
-We use the OpenWrt router setup from Module 2 with Mosquitto running as the pod's lab MQTT broker (`192.168.14.1:1883`, plaintext, restricted to the pod LAN / overlay). Node-RED runs on our pod's instance on the class cluster. Python scripts run on our laptops inside a dedicated `uv` environment (`requests` and `paho-mqtt>=2,<3`).
+**Evidence:** [Task 1](#task-1) (dashboard), [Task 4](#task-4) (bridge and command path not yet documented).
 
-Group responsibilities: Shuofeng maintains the README, Max collects screenshots and flow exports, and Julius compiles the reflection notes. Each member maintains an individual discussion log and reflection.
+<a id="lg3"></a>
 
----
+### LG3 — Integration
 
-<a id="task-1"></a>
-## HTTP Endpoint & The Sender (Task 1)
+Develop event-driven programmatic integration services in **Python using `paho-mqtt` and IoTknit** on a laptop, or in **MicroPython on the router** where the service fits.
 
-**Proves:** LG1, LG2, LG4
+We used a Python HTTP sender in Task 1 and discussed the Python environment during the MQTT work in Task 2. This is a step towards event-driven MQTT integration, but the working MQTT service and IoTknit or router-side implementation are not yet documented.
 
-### Node-RED HTTP Endpoint
-We created an `http in` (`POST /warehouse/temp`) node in our pod's Node-RED flow, parsed the incoming JSON payload, and connected it to a dashboard gauge/display. We verified connectivity from a laptop through the router using `curl`, confirming live updates on the dashboard.
+**Evidence:** [Task 1](#task-1) (HTTP sender), [Task 2](#task-2) (environment setup), [Task 4](#task-4) (integration evidence pending).
 
-<!-- Add screenshot of the Node-RED HTTP flow and dashboard here. -->
+<a id="lg4"></a>
 
-### The Simulated Python Sender
-We replaced manual `curl` requests with a Python script (managed via `uv` with `requests`) simulating a cooling unit that sends a drifting temperature reading every two seconds.
+### LG4 — Decoupling
 
-### Failure Analysis & Architectural Limits
-* **Restarting the sender while Node-RED runs:** The dashboard simply pauses until the sender resumes posting.
-* **Stopping/disabling the Node-RED flow while the sender runs:** The Python sender immediately encounters connection errors / HTTP failures because HTTP requires the receiver to be online during the request.
-* **What the sender had to know:** The exact host/IP, port, HTTP path (`/warehouse/temp`), and expected JSON schema of the Node-RED endpoint.
-* **Adding a second consumer:** Under HTTP, the sender itself (maintained by the device/sensor developer) would have to be modified to send a second request to the new consumer's address—creating tight point-to-point coupling.
+Experience the power of pub/sub abstraction by swapping simulated/mock devices with physical M5Stack nodes with zero downstream code changes.
 
----
+We simulated a cooling unit in Task 1 and separated its MQTT topics in Task 2. These tasks address simulation and decoupling. We still need to demonstrate the publisher swap, especially the physical M5Stack swap without downstream code changes.
 
-<a id="task-2"></a>
-## Topic Plan & MQTT Experiments (Task 2)
+**Evidence:** [Task 1](#task-1), [Task 2](#task-2), [Task 4](#task-4) (swap evidence pending).
 
-**Proves:** LG1, LG3, LG4
+# Task 1
 
-### Topic Plan
-Since our pod owns its own Mosquitto broker, we designed a clean, flat hierarchy for the simulated cooling unit:
+> The sender knows three things that are really the reader's business:
 
-```text
-cold/
-  ac/
-    env      # Sensor readings (temperature / environment JSON)
-    set      # Incoming HVAC commands (e.g., ON / OFF)
-    status   # Device availability ("online" / "offline" via LWT)
+> The transport — that the value travels as an HTTP POST to a specific URL, with json={"temp": ...}.
+> The address — ulno-oldplex04.hsbi01.ulno.mesh:18080/warehouse/temp.
+> The payload shape — the key is temp, the value is a float rounded to 2 decimals.
+
+> That's the coupling. The sender is "a temperature source that happens to speak HTTP-POST-to-that-endpoint-with-that-JSON-key." If any of those three change, the sender breaks — even though the physical fact it's reporting ("it's ~20°C and drifting") hasn't changed.
+
+<a href="lg1">This proves LG1</a> and <a href="lg2">LG2</a>
+<a href="./http-solution.py">HTTP Solution is here:</a>
+
+# Task 2
+## Topic plan
+> Our tree consists of the following elements: cold/ac/env, cold/ac/set, cold/ac/status
+> The tree is something like this:
+cold/ac/env      ← state (telemetry): "it IS 21.3°C right now"
+cold/ac/set      ← command: "make it 22.0°C"
+cold/ac/status   ← state (presence): "device IS online/offline"
+
+> The split looks something like this:
+cold/ac/set	Command	Dashboard → device	Yes (device needs to know target after reboot)
+cold/ac/env	State (measurement)	Device → dashboard	No (stale in seconds)
+cold/ac/status	State (presence)	Device → dashboard	Yes (late subscribers need to know if online)
+## MQTT experiments
+
+<a href ="./mqtt-solution.py">MQTT Solution is here</a>
+
+> The results when pressing Ctrl+C:
+  3.63 °C  power=on
+  3.61 °C  power=on
+  3.77 °C  power=on
+  3.74 °C  power=on
+  3.81 °C  power=on
+  3.87 °C  power=on
+  3.88 °C  power=on
+  3.85 °C  power=on
+  3.98 °C  power=on
+  4.09 °C  power=on
+  4.14 °C  power=on
+  4.06 °C  power=on
+  4.20 °C  power=on
+  4.09 °C  power=on
+  3.98 °C  power=on
+^C1795788490.113 stop
+
+<a href="lg1">This proves LG1</a>
+
+# Task 3
+> CoAP does not need a broker, so communication between devices is direct, with no central hop, and no configuration is required within the same subnet; 
+> but the price is that UDP itself does not guarantee reliability, and every CoAP server that needs to be accessed across networks requires a separate 
+> port forwarding rule—something a broker handles for you.
+
+> 1. CoAP runs on UDP port 5683, and communication between two peers is simply sending UDP packets directly to each other's IP addresses.
+
+<a href="lg1">This proves LG1</a>
+
+# Task 4
+
+> Link to the HTTP solution: <a href ="./betterhttp.py">here</a>
+> Screenshots that prove the Tasks and the Learning goals can be found here:
+<a href="./pictures/Screenshot10.png"></a>
+<a href="./pictures/Screenshot11.png"></a>
+<a href="./pictures/Screenshot12.png"></a>
+
+> And thus this proves all the learning goals:
+<a href="lg1">LG1</a>
+<a href="lg2">LG2</a>
+<a href="lg3">LG3</a>
+<a href="lg4">LG4</a> 

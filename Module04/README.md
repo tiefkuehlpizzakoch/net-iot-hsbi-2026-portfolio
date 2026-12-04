@@ -88,11 +88,11 @@ cold/ac/status	State (presence)	Device → dashboard	Yes (late subscribers need 
 <a href="lg1">This proves LG1</a>
 
 # Task 3
-> When I interrupt the CoAP interface (e.g., by disabling the CoAP port), Node-RED does not actively notice the outage. The requests simply time out, and there is no connection status. When I interrupt the MQTT interface (e.g., by changing the port of the MQTT broker node), Node-RED detects the connection loss and changes the status from connected to connecting. In this case, CoAP still continues to deliver data because it communicates directly with the device and does not require a broker.
+> 4. When I interrupt the CoAP interface (e.g., by disabling the CoAP port), Node-RED does not actively notice the outage. The requests simply time out, and there is no connection status. When I interrupt the MQTT interface (e.g., by changing the port of the MQTT broker node), Node-RED detects the connection loss and changes the status from connected to connecting. In this case, CoAP still continues to deliver data because it communicates directly with the device and does not require a broker.
 
-> UDP bought lightweight, connectionless communication without needing a broker, but it cost manual NAT port forwarding to reach the device and resulted in silent timeouts instead of active connection status or Last Will messages.
+> 5. UDP bought lightweight, connectionless communication without needing a broker, but it cost manual NAT port forwarding to reach the device and resulted in silent timeouts instead of active connection status or Last Will messages.
 
-> 1. CoAP runs on UDP port 5683, and communication between two peers is simply sending UDP packets directly to each other's IP addresses.
+< CoAP runs on UDP port 5683, and communication between two peers is simply sending UDP packets directly to each other's IP addresses.
 
 <a href="lg1">This proves LG1</a>
 

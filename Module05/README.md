@@ -21,5 +21,5 @@ Evidence: Task 2, Task 4
 ### Study log
 
 ## Task 1
-> 1.What does LoRa buy with its link budget, and what does it pay for it?
+> 1. What does LoRa buy with its link budget, and what does it pay for it?
   What is a link budget - what does it do for LoRa, how do you compute it, and why is LoRa special compared with other radio technologies?

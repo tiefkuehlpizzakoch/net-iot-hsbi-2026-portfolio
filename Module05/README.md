@@ -17,7 +17,7 @@ Evidence: Task 3.
 ### LG4
 > Bridge ESP-NOW into MQTT and measure the difference against Wi-Fi/MQTT.
 
-Evidence: Task 2, Task 4
+Evidence: Task 2
 
 ### Study log
 

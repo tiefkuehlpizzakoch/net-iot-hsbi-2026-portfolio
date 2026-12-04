@@ -88,9 +88,9 @@ cold/ac/status	State (presence)	Device → dashboard	Yes (late subscribers need 
 <a href="lg1">This proves LG1</a>
 
 # Task 3
-> CoAP does not need a broker, so communication between devices is direct, with no central hop, and no configuration is required within the same subnet; 
-> but the price is that UDP itself does not guarantee reliability, and every CoAP server that needs to be accessed across networks requires a separate 
-> port forwarding rule—something a broker handles for you.
+> When I interrupt the CoAP interface (e.g., by disabling the CoAP port), Node-RED does not actively notice the outage. The requests simply time out, and there is no connection status. When I interrupt the MQTT interface (e.g., by changing the port of the MQTT broker node), Node-RED detects the connection loss and changes the status from connected to connecting. In this case, CoAP still continues to deliver data because it communicates directly with the device and does not require a broker.
+
+> UDP bought lightweight, connectionless communication without needing a broker, but it cost manual NAT port forwarding to reach the device and resulted in silent timeouts instead of active connection status or Last Will messages.
 
 > 1. CoAP runs on UDP port 5683, and communication between two peers is simply sending UDP packets directly to each other's IP addresses.
 

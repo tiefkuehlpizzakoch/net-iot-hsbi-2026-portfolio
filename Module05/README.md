@@ -18,4 +18,7 @@ Evidence: Task 3.
 
 Evidence: Task 2, Task 4
 
+## Study log
+
 ## Task 1
+1. 

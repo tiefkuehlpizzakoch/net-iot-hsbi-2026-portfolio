@@ -1,18 +1,22 @@
 # Learning Goals
 ## LG 1
 > Derive demands from a fleet case and put a reference next to each.
+
 Evidence:
 
 ## LG 2
 > Run your own board through a framework quickstart: system, node, serial flash, one OTA.
+
 Evidence:
 
 ## LG 3
 > Compare frameworks - and an AI agent alone - against the same demands, with evidence.
+
 Evidence: 
 
 ## LG 4
 > Name the gaps your project has to close.
+
 Evidence:
 
 

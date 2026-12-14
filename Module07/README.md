@@ -23,7 +23,7 @@ Deadline: before the heating season.
 Uncosted Wish: A 5-year historical data archive for the auditor.
 
 
-Demands: 
+My 10 Demands: 
 > 1. Must: Update firmware and thresholds remotely without visiting basements or using USB cables (Reference: MQTT / OTA protocol).
  
 > 2. Must: Give each device a unique ID from its hardware so cloned images and spare parts never share the same name (Reference: MAC address / provisioning script).
@@ -43,3 +43,6 @@ Demands:
 > 9. Should: Mount devices in the protected building without drilling holes (Reference: site installation guide).
  
 > 10. Nice: Keep five years of history data for the auditor if storage allows it (Reference: database retention setting). 
+
+
+8 most important merged Demands: 

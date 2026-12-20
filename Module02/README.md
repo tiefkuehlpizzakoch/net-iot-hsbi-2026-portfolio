@@ -1,11 +1,59 @@
-# Module 2
+# Module 2 — Local Networking, OpenWrt & Traffic Capture
 
 ## Learning Goals
 
 <a id="lg1"></a>
 ### LG1 — IP-config
 
-Configure IPv4 addressing, CIDR subnetting, default gateways, and routing tables.
+> Configure IPv4 addressing, CIDR subnetting, default gateways, and routing tables.
+
+**Evidence:** [Task 1](#task-1), [Round 4](#round-4), [Round 6](#round-6)
+
+<a id="lg2"></a>
+### LG2 — IP-plumbing-services
+
+> Inspect and diagnose the core IP plumbing services: ARP, DHCP (DORA), DNS, and NAT.
+
+We have successfully done our SSH and network configuration.
+
+**Evidence:** [Task 2](#task-2), [Screenshot](./pictures/Dfhoverlay.jpg)
+
+<a id="lg3"></a>
+### LG3 — routing
+
+> Flash, configure, administer, and secure an OpenWrt edge router via SSH and the LuCI web interface — from factory firmware to a working pod LAN with a WAN uplink (eduroam, phone tether, or the class Wi-Fi).
+
+We have successfully configured the router.
+
+**Evidence:** [Task 3](#task-3)
+
+<a id="lg4"></a>
+### LG4 — capture-traffic
+
+> Capture traffic at the choke point with tcpdump on the router, and read the dump with Wireshark, tshark, or as text — without needing a second network adapter.
+
+We have successfully done it, proof is shown via the screenshots:
+
+<img width="1920" height="1080" alt="tcpdump capture 1" src="https://github.com/user-attachments/assets/ab29c13f-2017-4b63-a08f-684ca837d8cc" />
+
+<img width="1688" height="817" alt="tcpdump capture 2" src="https://github.com/user-attachments/assets/43bb59d3-8556-4143-957d-b590c5ace991" />
+
+**Evidence:** [Task 3](#task-3) ([Round 5](#round-5))
+
+---
+
+## Study Log
+
+> During the router setup we discovered that it is not a good idea to flash the transition firmware twice, as it breaks the router configuration.
+
+---
+
+<a id="task-1"></a>
+## Task 1 — IPv4 Interface & Addressing
+
+**Proves:** [LG1](#lg1)
+
+This task was executed by myself:
 
 ```text
 [rein2max@DIVA OpenWRT auf Cudy einrichten]$ ip a
@@ -29,109 +77,47 @@ Configure IPv4 addressing, CIDR subnetting, default gateways, and routing tables
        valid_lft forever preferred_lft forever
 ```
 
-**Evidence:** [Task 1](#task-1)
-
-<a id="lg2"></a>
-### LG2 — IP-plumbing-services
-
-Inspect and diagnose the core IP plumbing services: ARP, DHCP (DORA), DNS, and NAT.
-
-> We have successfully done our ssh configuration
-
-**Evidence:** [Task 2](#task-2) | [Screenshot](./pictures/Dfhoverlay.jpg)
-
-<a id="lg3"></a>
-### LG3 — routing
-
-Flash, configure, administer, and secure an OpenWrt edge router via SSH and the LuCI web interface — from factory firmware to a working pod LAN with a WAN uplink (eduroam, phone tether, or the class Wi-Fi).
-
-> We have successfully configured the router
-
-**Evidence:** [Task 3](#task-3)
-
-<a id="lg4"></a>
-### LG4 — capture-traffic
-
-Capture traffic at the choke point with tcpdump on the router, and read the dump with Wireshark, tshark, or as text — without needing a second network adapter.
-
-> We have successfully done it, proof is shown via the screenshot:
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ab29c13f-2017-4b63-a08f-684ca837d8cc" />
-
-<img width="1688" height="817" alt="image" src="https://github.com/user-attachments/assets/43bb59d3-8556-4143-957d-b590c5ace991" />
-
-**Evidence:** [Task 3](#task-3) ([Round 5](#round-5))
-
 ---
-
-## Study Log
-
-> During the router setup we have discovered, that it is not a good idea to flash the transition firmware twice, as it breaks the router configuration.
-
-### Pre-study-check-in
-have to add 1 question i still have
-
-### Network plan — the sketch, the subnet calculation, the SSID/channel, and the pod ID.
-
-### Router baseline — model, OpenWrt version, LAN/WAN addresses, MACs, SSH access, extroot status, broker status, open ports. No passwords, no eduroam credentials.
-
-### Study log — the running log: the theory you actually needed, the commands that surprised you, and the LLM answers you checked. This is not an essay and not a separate study phase.
-We 
-
-### Discussion log — one line per discussion: who listened, what they asked, what you changed. This is personal; the shared study log is still one per pod.
-
-### Vocabulary tracker — the Module 2 vocabulary table, copied with two extra columns: ✓ and Link / evidence. See the reference at the end for how to fill it.
-
-### Captures — the pcap or the tshark/tcpdump -A text, and what each protocol proves.
-
-### NAT and port forwarding — the rule, the two-sided capture, and the explanation.
-
-### Take it home — the upstream switch and the evidence that the router still works.
-
-### Story seeds — optional: the odd bits worth turning into a story later.
-
----
-
-<a id="task-1"></a>
-## Task 1
-
-**Proves:** [LG1](#lg1)
-
-This task was executed by myself.
 
 <a id="task-2"></a>
-## Task 2
+## Task 2 — SSH & Overlay Storage Configuration
 
 **Proves:** [LG2](#lg2)
 
-This task was executed by my partner. The implementation was about ...
-It is [here](https://github.com/partner/iot-portfolio/Module02/README.md#task-2).
+Executed in collaboration with my pod partner (Maxim Sukhonosov). Proof of overlay/SSH configuration: [./pictures/Dfhoverlay.jpg](./pictures/Dfhoverlay.jpg).
+
+---
 
 <a id="task-3"></a>
-## Task 3
+## Task 3 — OpenWrt Router Setup, Subnetting & Captures
 
-**Proves:** [LG3](#lg3), [LG4](#lg4)
+**Proves:** [LG1](#lg1), [LG3](#lg3), [LG4](#lg4)
 
 ### Round 1
 Downloaded the necessary firmware to be flashed onto the router.
 
 ### Round 2
-We have successfully extended the routers storage using a USB flash drive, so that more packages can be installed.
+We have successfully extended the router's storage using a USB flash drive, so that more packages can be installed.
 
 ### Round 3
-> We have successfully set up our connection to eduroam so that we can have an access to Wi-Fi.
-> We can also connect to our private network according to the information found in module 2, Path C; Source: [Module 2](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-networking-iot-10d/modules/02-local-networking-and-gateways.md)
+We have successfully set up our connection to eduroam so that we can have access to Wi-Fi. We can also connect to our private network according to the information found in [Module 2, Path C](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-networking-iot-10d/modules/02-local-networking-and-gateways.md).
 
+<a id="round-4"></a>
 ### Round 4
-> We have successfully changed the network interface from 192.168.0.1 to 192.168.14.1/24 and tested the connection to the network interface WIRELESSLY
+**Proves:** [LG1](#lg1)
+
+We have successfully changed the network interface from `192.168.0.1` to `192.168.14.1/24` and tested the connection to the network interface wirelessly.
 
 <a id="round-5"></a>
 ### Round 5
 **Proves:** [LG4](#lg4)
 
-> Proves [LG4](#lg4). We have also created a screenshot of tcpdump located at: [./pictures/tcpdump.png](./pictures/tcpdump.png)
+We have also created a screenshot of `tcpdump` located at: [./pictures/tcpdump.png](./pictures/tcpdump.png)
 
+<a id="round-6"></a>
 ### Round 6
+**Proves:** [LG1](#lg1)
+
 ```text
 1. /26 calculation
 2^(32 - 26) = 2^6 = 64 - the total amount of addresses  <--
@@ -142,17 +128,15 @@ Broadcast: 192.168.14.63 --------Proves--------------------
 Usable range is naturally then from 192.168.14.1 to 192.168.14.62
 ```
 
-> `/28` calc is naturally then
-> total 16; usable hosts 14; block size 16; network address at 0 broadcast at 15, and the range is from 1 to 14
-> Our broker address however remains unchanged, hence it doesnt really matter if the subnet is /24 or /26 or /28
+`/28` calculation: total 16; usable hosts 14; block size 16; network address at `.0`, broadcast at `.15`, and usable range from `.1` to `.14`. Our broker address remains unchanged, hence it doesn't really matter if the subnet is `/24`, `/26`, or `/28`.
 
 ### Round 7
-> The interaction could work if only I had a different client set up. The test screenshot can be found as `tcpdump-interaction.png` and the setup at the router interface and `Konnichiwa.png`. Yet I am connected to the private network and everything works fine.
+The interaction could work if only I had a different client set up. The test screenshot can be found at [./pictures/tcpdump-interaction.png](./pictures/tcpdump-interaction.png) and the setup at the router interface and [./pictures/Konnichiwa.png](./pictures/Konnichiwa.png). Yet I am connected to the private network and everything works fine.
 
 ### Round 8
-> Our router works just fine at home - instead of setting up the connection to eduroam, it was connected to the private network as seen in some screenshots in previous rounds.
->
-> Here is an example of the prepared ssh:
+Our router works just fine at home — instead of setting up the connection to eduroam, it was connected to the private network as seen in some screenshots in previous rounds.
+
+Here is an example of the prepared SSH session:
 
 ```text
 [rein2max@DIVA ~]$ ssh root@192.168.14.1
@@ -255,16 +239,14 @@ root@OpenWrt:~# date
 Thu Nov 19 20:08:06 CET 2026
 ```
 
-> We are successfully prepared for the next Module as everything seems to be in order
+We are successfully prepared for the next module as everything seems to be in order.
 
 ### Round 9
-> 1. OpenWrt started in January 2004 from Linksys WRT54G GPL sources and expanded in 2005 with a custom buildroot2 system based on official GNU Linux kernel sources.
-> The project exists to replace proprietary vendor code with free tools for flashing, wireless configuration, and VLAN control, giving users full ownership of their hardware.
-> 2. Device: Cudy TR1200 v1. Supported release 25.12.2. Install method: TFTP only. DFS channels are not supported on the 5 Ghz MT7613 radio chip.
+1. OpenWrt started in January 2004 from Linksys WRT54G GPL sources and expanded in 2005 with a custom buildroot2 system based on official GNU Linux kernel sources. The project exists to replace proprietary vendor code with free tools for flashing, wireless configuration, and VLAN control, giving users full ownership of their hardware.
+2. **Device:** Cudy TR1200 v1. Supported release `25.12.2`. Install method: TFTP only. DFS channels are not supported on the 5 GHz MT7613 radio chip.
 
 ---
 
 ## Reflection 2
 
 [Reflection 2](../Reflections/ref02.md)
-

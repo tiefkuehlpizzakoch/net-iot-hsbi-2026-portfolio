@@ -268,6 +268,3 @@ Thu Nov 19 20:08:06 CET 2026
 
 [Reflection 2](../Reflections/ref02.md)
 
-## Reflection 3
-
-[Reflection 3](../Reflections/ref03.md)

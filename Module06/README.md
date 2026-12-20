@@ -72,4 +72,4 @@ The **slave device** (and its documentation/manual) decides, not the Modbus prot
 
 ## Reflection 6
 
-[Reflection 7](../Reflections/ref06.md)
+[Reflection 6](../Reflections/ref06.md)

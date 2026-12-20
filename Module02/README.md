@@ -1,19 +1,13 @@
 # Module 2
 
-> **Example module** from the IoT introduction class. Adjust the headings and tasks to match your actual course content.
-
-We are going to show here notes for Task 1, 2, 3, 4, and 5 to prove
-
-## Learning Goals
-
-> **How to use the learning goals.** Copy the module's learning goals from the course workbook into the block below. Keep the `LG1`, `LG2`, … IDs and a one-word keyword. In each task, write `Proves: LG2` (or link to `[LG2](#lg2)`) so you can find the evidence quickly at checkpoint time. In the **Evidence** line under each goal, link to the task that proves it.
-
 ## Learning Goals
 
 <a id="lg1"></a>
-### LG1 — `<IP-config>`
+### LG1 — IP-config
 
-<Configure IPv4 addressing, CIDR subnetting, default gateways, and routing tables.>
+Configure IPv4 addressing, CIDR subnetting, default gateways, and routing tables.
+
+```text
 [rein2max@DIVA OpenWRT auf Cudy einrichten]$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -33,37 +27,42 @@ We are going to show here notes for Task 1, 2, 3, 4, and 5 to prove
        valid_lft 5394sec preferred_lft 2694sec
     inet6 fe80::d7c3:9c8:8cd:f092/64 scope link noprefixroute 
        valid_lft forever preferred_lft forever
-
+```
 
 **Evidence:** [Task 1](#task-1)
 
 <a id="lg2"></a>
-### LG2 — `<IP-plumbing-services>`
+### LG2 — IP-plumbing-services
 
-<Inspect and diagnose the core IP plumbing services: ARP, DHCP (DORA), DNS, and NAT.>
+Inspect and diagnose the core IP plumbing services: ARP, DHCP (DORA), DNS, and NAT.
 
 > We have successfully done our ssh configuration
 
-**Evidence:** [./pictures/Dfhoverlay.jpg](#task-2)
+**Evidence:** [Task 2](#task-2) | [Screenshot](./pictures/Dfhoverlay.jpg)
 
 <a id="lg3"></a>
-### LG3 — `<routing>`
+### LG3 — routing
 
-<Flash, configure, administer, and secure an OpenWrt edge router via SSH and the LuCI web interface — from factory firmware to a working pod LAN with a WAN uplink (eduroam, phone tether, or the class Wi-Fi).>
+Flash, configure, administer, and secure an OpenWrt edge router via SSH and the LuCI web interface — from factory firmware to a working pod LAN with a WAN uplink (eduroam, phone tether, or the class Wi-Fi).
 
 > We have successfully configured the router
 
 **Evidence:** [Task 3](#task-3)
 
 <a id="lg4"></a>
-### LG4 - `<capture-traffic>`
+### LG4 — capture-traffic
 
-<Capture traffic at the choke point with tcpdump on the router, and read the dump with Wireshark, tshark, or as text — without needing a second network adapter.
+Capture traffic at the choke point with tcpdump on the router, and read the dump with Wireshark, tshark, or as text — without needing a second network adapter.
 
-> We have successfully done it, proof is shown via the screenshot: <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ab29c13f-2017-4b63-a08f-684ca837d8cc" />
+> We have successfully done it, proof is shown via the screenshot:
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ab29c13f-2017-4b63-a08f-684ca837d8cc" />
 
 <img width="1688" height="817" alt="image" src="https://github.com/user-attachments/assets/43bb59d3-8556-4143-957d-b590c5ace991" />
+
+**Evidence:** [Task 3](#task-3) ([Round 5](#round-5))
+
+---
 
 ## Study Log
 
@@ -72,36 +71,36 @@ We are going to show here notes for Task 1, 2, 3, 4, and 5 to prove
 ### Pre-study-check-in
 have to add 1 question i still have
 
-## Network plan — the sketch, the subnet calculation, the SSID/channel, and the pod ID.
+### Network plan — the sketch, the subnet calculation, the SSID/channel, and the pod ID.
 
-## Router baseline — model, OpenWrt version, LAN/WAN addresses, MACs, SSH access, extroot status, broker status, open ports. No passwords, no eduroam credentials.
+### Router baseline — model, OpenWrt version, LAN/WAN addresses, MACs, SSH access, extroot status, broker status, open ports. No passwords, no eduroam credentials.
 
-## Study log — the running log: the theory you actually needed, the commands that surprised you, and the LLM answers you checked. This is not an essay and not a separate study phase.
+### Study log — the running log: the theory you actually needed, the commands that surprised you, and the LLM answers you checked. This is not an essay and not a separate study phase.
 We 
 
-## Discussion log — one line per discussion: who listened, what they asked, what you changed. This is personal; the shared study log is still one per pod.
+### Discussion log — one line per discussion: who listened, what they asked, what you changed. This is personal; the shared study log is still one per pod.
 
-## Vocabulary tracker — the Module 2 vocabulary table, copied with two extra columns: ✓ and Link / evidence. See the reference at the end for how to fill it.
+### Vocabulary tracker — the Module 2 vocabulary table, copied with two extra columns: ✓ and Link / evidence. See the reference at the end for how to fill it.
 
-## Captures — the pcap or the tshark/tcpdump -A text, and what each protocol proves.
+### Captures — the pcap or the tshark/tcpdump -A text, and what each protocol proves.
 
-## NAT and port forwarding — the rule, the two-sided capture, and the explanation.
+### NAT and port forwarding — the rule, the two-sided capture, and the explanation.
 
-## Take it home — the upstream switch and the evidence that the router still works.
+### Take it home — the upstream switch and the evidence that the router still works.
 
-## Story seeds — optional: the odd bits worth turning into a story later.
+### Story seeds — optional: the odd bits worth turning into a story later.
 
-**Evidence:** [Task 3](#task-3)
+---
 
 <a id="task-1"></a>
-## Task 1 — `<short title>`
+## Task 1
 
 **Proves:** [LG1](#lg1)
 
 This task was executed by myself.
 
 <a id="task-2"></a>
-## Task 2 — `<short title>`
+## Task 2
 
 **Proves:** [LG2](#lg2)
 
@@ -109,58 +108,57 @@ This task was executed by my partner. The implementation was about ...
 It is [here](https://github.com/partner/iot-portfolio/Module02/README.md#task-2).
 
 <a id="task-3"></a>
-## Task 3 — `<short title>`
+## Task 3
 
-**Proves:** [LG3](#lg3)
+**Proves:** [LG3](#lg3), [LG4](#lg4)
 
-## Round 1:
-Downloaded the necessary firmware to be flashed onto the router. 
+### Round 1
+Downloaded the necessary firmware to be flashed onto the router.
 
-## Round 2:
-We have successfully extended the routers storage using a USB flash drive, so that more packages can be installed. 
+### Round 2
+We have successfully extended the routers storage using a USB flash drive, so that more packages can be installed.
 
-# Round 3
-
+### Round 3
 > We have successfully set up our connection to eduroam so that we can have an access to Wi-Fi.
-> We can also connect to our private network according to the information found in module 2, Path C; Source: <a href="https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-networking-iot-10d/modules/02-local-networking-and-gateways.md">Module 2</a>
+> We can also connect to our private network according to the information found in module 2, Path C; Source: [Module 2](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-networking-iot-10d/modules/02-local-networking-and-gateways.md)
 
-# Round 4
-
+### Round 4
 > We have successfully changed the network interface from 192.168.0.1 to 192.168.14.1/24 and tested the connection to the network interface WIRELESSLY
 
-# Round 5
+<a id="round-5"></a>
+### Round 5
+**Proves:** [LG4](#lg4)
 
-> Proves LG4: <a href="lg4">SOURCE</a>. We have also created a screenshot of tcpdump located at: ./pictures/tcpdump.png
+> Proves [LG4](#lg4). We have also created a screenshot of tcpdump located at: [./pictures/tcpdump.png](./pictures/tcpdump.png)
 
-# Round 6
+### Round 6
+```text
+1. /26 calculation
+2^(32 - 26) = 2^6 = 64 - the total amount of addresses  <--
+Usable hosts: 64 - 2 (Network AND Broadcast) = 62         |
+Block size: 256 - 192 = 64                                |
+Network Address: 192.168.14.0                             |
+Broadcast: 192.168.14.63 --------Proves--------------------
+Usable range is naturally then from 192.168.14.1 to 192.168.14.62
+```
 
-> 1. /26 calculation
-> 2^(32 - 26) = 2^6 = 64 - the total amount of addresses  <--
-> Usable hosts: 64 - 2 (Network AND Broadcast) = 62         |
-> Block size: 256 - 192 = 64                                |
-> Network Address: 192.168.14.0                             |
-> Broadcast: 192.168.14.63 --------Proves--------------------
-> Usable range is naturally then from 192.168.14.1 to 192.168.14.62
-
-> /28 calc is naturally then
+> `/28` calc is naturally then
 > total 16; usable hosts 14; block size 16; network address at 0 broadcast at 15, and the range is from 1 to 14
 > Our broker address however remains unchanged, hence it doesnt really matter if the subnet is /24 or /26 or /28
 
+### Round 7
+> The interaction could work if only I had a different client set up. The test screenshot can be found as `tcpdump-interaction.png` and the setup at the router interface and `Konnichiwa.png`. Yet I am connected to the private network and everything works fine.
 
-# Round 7
-
-> The interaction could work if only I had a different client set up. The test screenshot can be found as tcpdump-interaction.png and the setup at the
-> router interface and Konnichiwa.png. Yet I am connected to the private network and everything works fine.
-
-# Round 8
-
-> Our router works just fine at home - instead of setting up the connection to eduroam, it was connected to the private network as seen in some screenshots in previous rounds. 
-
+### Round 8
+> Our router works just fine at home - instead of setting up the connection to eduroam, it was connected to the private network as seen in some screenshots in previous rounds.
+>
 > Here is an example of the prepared ssh:
+
+```text
 [rein2max@DIVA ~]$ ssh root@192.168.14.1
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
 ** This session may be vulnerable to "store now, decrypt later" attacks.
-** The server may need to be upgraded. See https://openssh.com/pq.html
+** The server may need to be upgraded. See [https://openssh.com/pq.html](https://openssh.com/pq.html)
 root@192.168.14.1's password: 
 
 
@@ -189,7 +187,7 @@ BusyBox v1.37.0 (2026-11-05 11:43:20 UTC) built-in shell (ash)
  ------------------------------------------------------------------
 
 For more information visit:
-https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet
+[https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet](https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet)
 
 root@OpenWrt:~# ubus call system board
 {
@@ -202,7 +200,7 @@ root@OpenWrt:~# ubus call system board
         "release": {
                 "distribution": "OpenWrt",
                 "version": "25.12.6",
-                "firmware_url": "https://downloads.openwrt.org/",
+                "firmware_url": "[https://downloads.openwrt.org/](https://downloads.openwrt.org/)",
                 "revision": "r33311-981c978eff",
                 "target": "ramips/mt76x8",
                 "description": "OpenWrt 25.12.6 r33311-981c978eff",
@@ -255,24 +253,21 @@ root@OpenWrt:~# ss -tlnp
 -ash: ss: not found
 root@OpenWrt:~# date
 Thu Nov 19 20:08:06 CET 2026
+```
 
 > We are successfully prepared for the next Module as everything seems to be in order
 
-# Round 9
-
+### Round 9
 > 1. OpenWrt started in January 2004 from Linksys WRT54G GPL sources and expanded in 2005 with a custom buildroot2 system based on official GNU Linux kernel sources.
 > The project exists to replace proprietary vendor code with free tools for flashing, wireless configuration, and VLAN control, giving users full ownership of their hardware.
 > 2. Device: Cudy TR1200 v1. Supported release 25.12.2. Install method: TFTP only. DFS channels are not supported on the 5 Ghz MT7613 radio chip.
 
-
-
-...
+---
 
 ## Reflection 2
 
 [Reflection 2](../Reflections/ref02.md)
 
-If the module is longer than 1 week, you might have several reflections within it. If not, delete this and the following.
-
 ## Reflection 3
+
 [Reflection 3](../Reflections/ref03.md)

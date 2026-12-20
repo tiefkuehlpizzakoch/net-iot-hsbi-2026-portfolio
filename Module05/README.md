@@ -81,6 +81,6 @@ Proof in [./pictures/](./pictures/).
 
 ---
 
-## Reflection 6
+## Reflection 5
 
 [Reflection 6](../Reflections/ref06.md)

@@ -2,7 +2,7 @@
 
 **Author:** Julius Zünkeler
 
-My pod partner is **Maksym Sukhonosov** ([portfolio](https://github.com/Rein2Max/iot-test)).
+My pod partners are **Maksym Sukhonosov** ([portfolio](https://github.com/Rein2Max/iot-test)) and Shuofeng Liu.
 
 For the final project (**Smart Cat Bowl**), I also collaborated with **Shuofeng Liu** and our project team.  
 Our team final project repository is [here](https://github.com/martin11110365-hub/katzenfutter-automat).

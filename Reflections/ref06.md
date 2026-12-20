@@ -9,5 +9,4 @@ Building the Modbus-to-MQTT bridge against the simulated meter and matching the 
 ## Peers & Help
 Worked with my pod on the protocol comparison, determinism notes, and testing the Modbus bridge.
 
-## AI verification
-Checked the Modbus bridge output directly against the simulated meter and verified the protocol and framing details against the course material.
+

@@ -156,11 +156,13 @@ Based on our shared pod comparison (ratings: `met` = documented full capability,
 | **MicroPython** | MIT (core) | Permissive for core; verify port and third-party library licenses. |
 | **AI agent alone** | None (depends on output) | Check model terms and licenses of all generated dependencies. |
 
-### AI-Agent Baseline & Conclusion
-In our pod's verification (executed locally in Python by Shuofeng Liu against a local Mosquitto broker on `127.0.0.1:18884`), an AI-generated baseline could produce working building blocks — externalized JSON secrets excluded via `.gitignore`, simulated version/threshold tracking, and local QoS 1 MQTT pub/sub. However, it does **not** provide fleet-wide orchestration, hardware driver integration, conflict alarms, or real OTA deployment out of the box.
+### Pod Hands-On Observations & Conclusion
+- **AI-agent baseline (Shuofeng Liu):** Verified locally in Python against a local Mosquitto broker on `127.0.0.1:18884`. An AI-generated baseline could produce working building blocks — externalized JSON secrets excluded via `.gitignore`, simulated version/threshold tracking, and local QoS 1 MQTT pub/sub. However, it does **not** provide fleet-wide orchestration, hardware driver integration, conflict alarms, or real OTA deployment out of the box.
+- **MicroPython hands-on test (Maksym):** In direct testing, the main friction was not runtime speed, but the unintuitive initial setup — even though MicroPython targets small projects, getting the environment and board set up cleanly required disproportionate effort.
 
+**Summary:**
 - **IoTempower** removes repetitive device/MQTT boilerplate and standardizes node deployment.
-- **MicroPython** offers flexibility, but requires building fleet management, OTA, and inventory yourself.
+- **MicroPython** offers flexibility, but has an unintuitive setup and requires building fleet management, OTA, and inventory yourself.
 - **An AI agent alone** accelerates prototyping and documentation, but still needs a real runtime and operational management layer.
 
 ---
@@ -178,7 +180,13 @@ For our shared project — **[Smart Cat Bowl](https://github.com/martin11110365-
 | **2. Feeding/refill event detection & history** | A raw weight change is not automatically a meal; the system needs domain rules for eating, refilling, and bowl removal. | Derive eating/refill/removal events from stable readings, log events to a CSV journal, compute statistics, and trigger a camera snapshot on eating events. |
 | **3. Safe feeding control & failure verification** | MQTT delivers a dispense command, but cannot verify safety preconditions or confirm that food actually dropped. | Enforce device online status (LWT), bowl presence, stable weight, token/cooldown/daily limits, journal commands before execution, and verify a weight increase afterwards. |
 
-*Attribution note:* The Node-RED backend flow implementing these validation, journaling, and API rules against Tasmota scale telemetry (`tele/pod-martin-tasmota/WAAGE` and `/LWT`) was developed by Shuofeng Liu in the shared repository; full end-to-end hardware integration (motor, camera, frontend) is a joint team task.
+### Concrete Hardware & Subsystem Integration Gaps
+In addition to the backend logic above, the team still needs to close end-to-end integration across the target hardware/software stack:
+- **Motor control:** Reliable motor actuation via M5Stick running MicroPython.
+- **Weight sensing:** Stable scale telemetry via M5Stick integrated into the MQTT pipeline.
+- **Camera integration:** Working camera capture via the Java framework, triggered by feeding events.
+
+*Attribution note:* The Node-RED backend flow implementing these validation, journaling, and API rules against Tasmota scale telemetry (`tele/pod-martin-tasmota/WAAGE` and `/LWT`) was developed by Shuofeng Liu in the shared repository; full end-to-end hardware integration (motor, scale, camera, frontend) is a joint team task.
 
 ---
 

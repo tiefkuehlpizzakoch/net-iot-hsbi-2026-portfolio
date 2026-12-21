@@ -1,4 +1,4 @@
-# Personal Portfolio — Networking and IoT Solutions (HSBI)
+# Personal Portfolio - Networking and IoT Solutions (HSBI)
 
 **Author:** Julius Zünkeler
 
